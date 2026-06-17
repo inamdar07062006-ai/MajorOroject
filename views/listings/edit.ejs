@@ -1,0 +1,69 @@
+<%  layout("./layouts/boilerplates.ejs") %>
+<div class="row mt-4">
+    <div class="col-8 offset-2">
+    <h3>Edit your listings</h3>
+    <form action="/listings/<%= listing._id %>?_method=PUT" method="POST" novalidate class="needs-validation" enctype="multipart/form-data">
+        <div class="mb-3">
+            <label for="title" class="form-label">Title</label>
+            <input required type="text" value="<%= listing.title %>" name="listing[title]" class="form-control">
+            <div class="valid-feedback">
+                Looks good!
+            </div>
+            <div class="invalid-feedback">
+                Please choose a title.
+            </div> 
+        </div>
+        <div class="mb-3">
+            <label for="description" class="form-label">Descreption</label>
+            <textarea required name="listing[description]"  type="text" class="form-control"><%= listing.description %></textarea>
+            <div class="valid-feedback">
+                Looks good!
+            </div>
+            <div class="invalid-feedback">
+                Please choose description.
+            </div> 
+        </div>
+        <div class="mb-3">
+            Origanal Listing Image <br>
+            <img src="<%= origanalImageUrl %>" alt="" class="edit-preview-img">
+        </div>
+        <div class="mb-3">
+            <label for="image" class="form-label">Upload Listing Image</label>
+            <input type="file"  name="listing[image]" class="form-control"> 
+        </div>
+         <div class="row">
+            <div class="mb-3 col-md-4">
+                <label for="price" class="form-label">Price</label>
+                <input required type="number" value="<%= listing.price %>" name="listing[price]" class="form-control">
+                <div class="valid-feedback">
+                    Looks good!
+                </div>
+                <div class="invalid-feedback">
+                    Please choose a number.
+                </div> 
+            </div>
+            <div class="mb-3 col-md-8">
+                <label for="country" class="form-label">country</label>
+                <input required type="text" value="<%= listing.country %>" name="listing[country]" class="form-control" >
+                <div class="valid-feedback">
+                    Looks good!
+                </div>
+                <div class="invalid-feedback">
+                    Please choose a country.
+                </div> 
+            </div>
+        </div>
+        <div class="mb-3">
+            <label for="location" class="form-label">Location</label>
+            <input required type="text" value="<%= listing.location %>" name="listing[location]"  class="form-control">
+            <div class="valid-feedback">
+                Looks good!
+            </div>
+            <div class="invalid-feedback">
+                Please choose a location.
+            </div> 
+        </div>
+        <button class="btn btn-bark edit-btn mt-2">Edit</button>
+    </form>
+    </div>
+</div>
